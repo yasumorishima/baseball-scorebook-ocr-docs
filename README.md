@@ -2,13 +2,13 @@
 
 紙の草野球スコアブックの写真から、打席・走塁データを構造化抽出する研究開発プロジェクトの公開技術解説です。
 
-**コード: [`baseball-scorebook-reader`](https://github.com/yasumorishima/baseball-scorebook-reader)（公開・MIT）** — 生成 AI を使わずに読む部品（`cv/`）と、Claude で読むツール（`scorebook/`）。選手名を含む正解データとスコアブックの画像は非公開の [`baseball-scorebook-ocr`](https://github.com/yasumorishima/baseball-scorebook-ocr) 🔒 に置いています。この repo では設計の考え方・実績・開発の進め方と、スコアブックを読む・まとめる人向けの資料を公開しています。
+**コード: [`baseball-scorebook-reader`](https://github.com/yasumorishima/baseball-scorebook-reader)（公開・MIT）** — 生成 AI を使わずに読む部品（`cv/`）と、Claude で読むツール（`scorebook/`）。画面の写真と動く絵での説明は、その repo の README にあります。選手名を含む正解データとスコアブックの画像は非公開の [`baseball-scorebook-ocr`](https://github.com/yasumorishima/baseball-scorebook-ocr) 🔒 に置いています。この repo では設計の考え方・実績・開発の進め方と、スコアブックを読む・まとめる人向けの資料を公開しています。
 
 - **[手書きのスコアブックの記号の読み方](notation.md)**：1 マスの見方、打者の結果・走者の進みの書き方、実物で出会った記録者ごとの書き方の違い
 - **[スコアブックから個人成績をまとめる手順](stats-from-scorebook.md)**：読んで登録する流れと、数字が合っているかの検算
 - **[Claude Code のスキルのひな形](claude-code/scorebook-stats/SKILL.md)**：写真を貼るだけで、読み取り・検算・登録まで進めるための手順書
 
-> **English summary**: Reads handwritten Japanese amateur-baseball scorebooks from photos into a line score and per-player batting lines. Since 2026-10 the reader is Claude (Opus) on column crops cut out by our own grid detection, with a second Opus read that flags cells where the two reads disagree. On 33 hand-transcribed sheets Claude alone gets 370/396 corner digits (93%) against 283 for our own no-hints computer vision; plate-appearance results 859/941 and the line score 25/33 sheets. Against the team site's hand-entered stats (19 games, 185 batting-order rows) all main counts match on 153 rows (83%) and the line score on 17/19 games; checking every difference on paper also found about 20 input errors on the site. About $0.6 per game. Every API run is pre-registered with a cost cap. The earlier no-API pipeline (OpenCV on a Raspberry Pi 5 plus a base-running constraint solver) is kept below as the development record. Photos and ground truth with real names stay in a private repo.
+> **English summary**: Reads handwritten Japanese amateur-baseball scorebooks from photos into a line score and per-player batting lines. Since 2026-10 the reader is Claude (Opus) on column crops cut out by our own grid detection, with a second Opus read that flags cells where the two reads disagree. On 33 hand-transcribed sheets Claude alone gets 370/396 corner digits (93%) against 283 for our own no-hints computer vision; plate-appearance results 859/941 and the line score 25/33 sheets. Against the team site's hand-entered stats (19 games, 185 batting-order rows) all main counts match on 153 rows (83%) and the line score on 17/19 games; checking every difference on paper also found about 20 input errors on the site. About $0.6 per game. Every API run is pre-registered with a cost cap. The earlier no-API pipeline (OpenCV on a Raspberry Pi 5 plus a base-running constraint solver) is described in [history-cv-solver.md](history-cv-solver.md). Photos and ground truth with real names stay in a private repo.
 
 ## なぜ「未解決領域」なのか
 
